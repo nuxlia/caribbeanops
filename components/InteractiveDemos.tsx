@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { SectionRule, SpotlightCard } from "@/components/SpotlightCard";
 import { DemoModal } from "@/components/DemoModal";
 import { ConciergeDemo } from "@/components/demos/ConciergeDemo";
 import { InvoiceExtractorDemo } from "@/components/demos/InvoiceExtractorDemo";
@@ -40,10 +41,11 @@ export function InteractiveDemos() {
   const active = demos.find((demo) => demo.id === open);
 
   return (
-    <section id="demos" className="scroll-mt-24 border-t border-white/10 px-6 py-24">
-      <div className="mx-auto max-w-6xl">
-        <p className="text-sm font-semibold tracking-[0.18em] text-accent uppercase">Live demos</p>
-        <h2 className="mt-3 max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">
+    <section id="demos" className="scroll-mt-24">
+      <SectionRule />
+      <div className="mx-auto max-w-6xl px-6 py-32">
+        <p className="font-mono text-sm font-medium tracking-[0.18em] text-accent uppercase">Live demos</p>
+        <h2 className="mt-4 max-w-4xl font-display text-4xl font-bold tracking-tight md:text-6xl">
           Try the tools before we install them.
         </h2>
         <p className="mt-4 max-w-2xl leading-relaxed text-muted">
@@ -51,7 +53,7 @@ export function InteractiveDemos() {
         </p>
         <ul className="mt-12 grid gap-6 md:grid-cols-3">
           {demos.map((demo) => (
-            <li key={demo.id} className="flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-surface">
+            <SpotlightCard key={demo.id} className="glass-panel rounded-3xl">
               <div className="relative aspect-[16/10]">
                 <Image src={demo.image} alt={demo.alt} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" />
               </div>
@@ -66,7 +68,7 @@ export function InteractiveDemos() {
                   Open Live Demo
                 </button>
               </div>
-            </li>
+            </SpotlightCard>
           ))}
         </ul>
       </div>

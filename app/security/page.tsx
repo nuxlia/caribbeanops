@@ -28,8 +28,8 @@ const standards = [
 export default function SecurityPage() {
   return (
     <article className="mx-auto w-full max-w-3xl px-6 pt-32 pb-24">
-      <p className="text-sm font-semibold tracking-[0.18em] text-accent uppercase">CaribbeanOPS</p>
-      <h1 className="mt-3 text-4xl font-semibold tracking-tight">Security Standards</h1>
+      <p className="font-mono text-sm font-medium tracking-[0.18em] text-accent uppercase">CaribbeanOPS</p>
+      <h1 className="mt-3 text-4xl font-bold">Security Standards</h1>
       <p className="mt-4 leading-relaxed text-muted">
         These are the controls we design into an engagement. They are not a certification, and they are not a substitute for your own access policy.
       </p>

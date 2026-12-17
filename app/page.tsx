@@ -29,8 +29,8 @@ export default function HomePage() {
       <ProcessSteps />
       <section id="security" className="scroll-mt-24 border-t border-white/10 px-6 py-24">
         <div className="mx-auto max-w-6xl">
-          <p className="text-sm font-semibold tracking-[0.18em] text-accent uppercase">Security</p>
-          <h2 className="mt-3 max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">
+          <p className="font-mono text-sm font-medium tracking-[0.18em] text-accent uppercase">Security</p>
+          <h2 className="mt-3 max-w-2xl text-3xl font-bold md:text-4xl">
             Client records stay out of the model.
           </h2>
           <p className="mt-4 max-w-2xl leading-relaxed text-muted">
@@ -38,7 +38,7 @@ export default function HomePage() {
           </p>
           <ul className="mt-10 grid gap-4 md:grid-cols-3">
             {safeguards.map((item) => (
-              <li key={item.title} className="rounded-3xl border border-white/10 bg-surface p-6">
+              <li key={item.title} className="glass-panel rounded-3xl p-6">
                 <h3 className="text-lg font-semibold">{item.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted">{item.text}</p>
               </li>

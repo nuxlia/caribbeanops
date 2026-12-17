@@ -88,8 +88,10 @@ export function ConciergeDemo() {
             type="button"
             onClick={() => changeLanguage(language.id)}
             aria-pressed={lang === language.id}
-            className={`rounded-full px-3 py-1.5 text-sm ${
-              lang === language.id ? "bg-accent text-navy" : "border border-white/10 text-muted hover:text-white"
+            className={`rounded-full border px-3 py-1.5 font-mono text-xs ${
+              lang === language.id
+                ? "border-[#00D2D3]/40 bg-[#00D2D3]/10 text-[#00D2D3]"
+                : "border-white/10 text-white/50 hover:text-white"
             }`}
           >
             {language.label}
@@ -97,8 +99,13 @@ export function ConciergeDemo() {
         ))}
       </div>
 
-      <div className="mt-4 overflow-hidden rounded-2xl border border-white/10 bg-surface">
-        <div className="border-b border-white/10 px-4 py-3 text-sm font-semibold">{copy.title}</div>
+      <div className="mt-4 overflow-hidden rounded-2xl border border-white/10 bg-[#060D1A]">
+        <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
+          <p className="font-mono text-xs text-white/80">{copy.title}</p>
+          <span className="rounded-full border border-[#00D2D3]/40 bg-[#00D2D3]/10 px-2.5 py-1 font-mono text-[10px] tracking-wide text-[#00D2D3] uppercase">
+            Live
+          </span>
+        </div>
         <div ref={scroller} className="h-80 space-y-3 overflow-y-auto px-4 py-4" data-lenis-prevent aria-live="polite">
           {messages.map((message) => (
             <p
@@ -106,7 +113,7 @@ export function ConciergeDemo() {
               className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
                 message.role === "user"
                   ? "ml-auto bg-accent text-navy"
-                  : "bg-navy text-white"
+                  : "bg-white/8 text-white"
               }`}
             >
               {message.text}

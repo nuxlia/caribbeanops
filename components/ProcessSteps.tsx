@@ -25,8 +25,8 @@ export function ProcessSteps() {
   return (
     <section id="process" className="scroll-mt-24 border-t border-white/10 px-6 py-24">
       <div className="mx-auto max-w-6xl">
-        <p className="text-sm font-semibold tracking-[0.18em] text-accent uppercase">Process</p>
-        <h2 className="mt-3 max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">
+        <p className="font-mono text-sm font-medium tracking-[0.18em] text-accent uppercase">Process</p>
+        <h2 className="mt-3 max-w-2xl text-3xl font-bold md:text-4xl">
           Three steps from the office floor to a working system.
         </h2>
         <div className="relative mt-14">
@@ -36,7 +36,7 @@ export function ProcessSteps() {
               const Icon = step.icon;
               return (
                 <li key={step.n} className="relative">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full border border-accent/40 bg-navy text-sm font-semibold text-accent">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-full border border-accent/40 bg-navy font-mono text-sm font-medium text-accent">
                     {step.n}
                   </div>
                   <div className="mt-6 flex items-center gap-2 text-accent">

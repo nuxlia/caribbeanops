@@ -28,16 +28,26 @@ function highlight(text: string, query: string) {
 
 function SpanView({ span, shield, query }: { span: VaultSpan; shield: boolean; query: string }) {
   if (span.t === "text") return <>{highlight(span.v, query)}</>;
-  if (!shield) {
-    return <span className="rounded bg-accent/15 px-1 text-accent">{span.v}</span>;
-  }
+  const label = span.t === "name" ? "Redacted client name" : "Redacted ID number";
   return (
-    <span
-      className="mx-0.5 inline-block h-4 translate-y-0.5 rounded-sm border border-accent/40 bg-navy align-middle"
-      style={{ width: `${Math.max(span.v.length, 4)}ch` }}
-      role="img"
-      aria-label={span.t === "name" ? "Redacted client name" : "Redacted ID number"}
-    />
+    <span className="relative mx-0.5 inline-grid align-baseline" role="img" aria-label={shield ? label : span.v}>
+      <span
+        aria-hidden
+        className={`col-start-1 row-start-1 rounded px-1 font-mono text-[#00D2D3] transition-all duration-300 ${
+          shield ? "scale-95 opacity-0 blur-md" : "bg-[#00D2D3]/10 opacity-100 blur-none"
+        }`}
+      >
+        {span.v}
+      </span>
+      <span
+        aria-hidden
+        className={`col-start-1 row-start-1 rounded border border-[#00D2D3]/40 bg-[#00D2D3]/10 px-1.5 font-mono text-[11px] tracking-wide text-[#00D2D3] transition-all duration-300 ${
+          shield ? "opacity-100 blur-none" : "scale-95 opacity-0 blur-md"
+        }`}
+      >
+        [REDACTED]
+      </span>
+    </span>
   );
 }
 
@@ -73,8 +83,10 @@ export function KnowledgeVaultDemo() {
           role="switch"
           aria-checked={shield}
           onClick={() => setShield((value) => !value)}
-          className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold ${
-            shield ? "bg-accent text-navy" : "border border-white/15 text-white"
+          className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 font-mono text-xs tracking-wide transition-all duration-300 ${
+            shield
+              ? "border-[#00D2D3]/40 bg-[#00D2D3]/10 text-[#00D2D3]"
+              : "border-white/15 text-white"
           }`}
         >
           <Shield aria-hidden size={16} />
@@ -94,25 +106,25 @@ export function KnowledgeVaultDemo() {
         value={query}
         onChange={(event) => setQuery(event.target.value)}
         placeholder="Try invoice, customs, or Maria"
-        className="mt-2 w-full rounded-xl border border-white/10 bg-surface px-4 py-3 text-white outline-none focus:border-accent"
+        className="mt-2 w-full rounded-xl border border-white/10 bg-[#060D1A] px-4 py-3 font-mono text-sm text-white outline-none focus:border-[#00D2D3]"
       />
       <ul className="mt-5 space-y-3">
         {results.length === 0 ? (
-          <li className="rounded-2xl border border-white/10 bg-surface p-5 text-sm text-muted">
+          <li className="glass-panel rounded-2xl p-5 text-sm text-muted">
             No procedure matches that search.
           </li>
         ) : (
           results.map((document) => {
             const concealed = shield && protectedMatch(document, query);
             return (
-              <li key={document.id} className="rounded-2xl border border-white/10 bg-surface p-5">
+              <li key={document.id} className="glass-panel rounded-2xl p-5">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h4 className="font-semibold">{document.title}</h4>
-                  <p className="text-xs tracking-wide text-muted uppercase">
+                  <p className="font-mono text-xs tracking-wide text-muted uppercase">
                     {document.department} · {document.updated}
                   </p>
                 </div>
-                <p className="mt-3 text-sm leading-relaxed text-white/90">
+                <p className="mt-3 font-mono text-sm leading-relaxed text-white/90">
                   {document.spans.map((span, index) => (
                     <SpanView key={`${document.id}-${index}`} span={span} shield={shield} query={query} />
                   ))}

@@ -1,5 +1,6 @@
 "use client";
 
+import { gsap, useGSAP } from "@/lib/gsap";
 import { useLenis } from "lenis/react";
 import { X } from "lucide-react";
 import { useEffect, useId, useRef } from "react";
@@ -19,6 +20,20 @@ export function DemoModal({ title, onClose, children }: DemoModalProps) {
   useEffect(() => {
     onCloseRef.current = onClose;
   }, [onClose]);
+
+  useGSAP(
+    () => {
+      const dialog = dialogRef.current;
+      if (!dialog) return;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      gsap.fromTo(
+        dialog,
+        { scale: 0.96, autoAlpha: 0 },
+        { scale: 1, autoAlpha: 1, duration: 0.45, ease: "power3.out" },
+      );
+    },
+    { scope: dialogRef },
+  );
 
   useEffect(() => {
     lenis?.stop();
@@ -70,12 +85,15 @@ export function DemoModal({ title, onClose, children }: DemoModalProps) {
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className="relative flex max-h-[min(92vh,900px)] w-full max-w-5xl flex-col overflow-hidden rounded-t-3xl border border-white/10 bg-navy shadow-2xl outline-none sm:rounded-3xl"
+        className="relative flex max-h-[min(92vh,900px)] w-full max-w-5xl flex-col overflow-hidden rounded-t-3xl border border-white/10 bg-[#060D1A] outline-none sm:rounded-3xl"
       >
         <header className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-4">
-          <h3 id={titleId} className="text-lg font-semibold">
-            {title}
-          </h3>
+          <div className="flex min-w-0 items-center gap-3">
+            <span className="font-mono text-[10px] tracking-[0.18em] text-[#00D2D3] uppercase">On device</span>
+            <h3 id={titleId} className="truncate font-mono text-sm font-medium text-white">
+              {title}
+            </h3>
+          </div>
           <button
             type="button"
             onClick={onClose}
@@ -85,7 +103,7 @@ export function DemoModal({ title, onClose, children }: DemoModalProps) {
             <X aria-hidden size={18} />
           </button>
         </header>
-        <div className="overflow-y-auto p-5 md:p-6" data-lenis-prevent>
+        <div className="overflow-y-auto bg-[#060D1A] p-5 md:p-6" data-lenis-prevent>
           {children}
         </div>
       </div>

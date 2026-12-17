@@ -1,27 +1,135 @@
 @import "tailwindcss";
+@config "../tailwind.config.ts";
 
 @theme inline {
-  --color-navy: #0a192f;
-  --color-surface: #112240;
+  --color-navy: #060d1a;
+  --color-surface: #0b1528;
   --color-accent: #00d2d3;
   --color-muted: #94a3b8;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  --tracking-display: -0.03em;
 }
 
 html {
   scroll-padding-top: 5rem;
-  background: #0a192f;
+  background: #060d1a;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(0 210 211 / 0.4) #060d1a;
 }
 
 body {
-  background: #0a192f;
+  background: #060d1a;
   color: #ffffff;
   font-family: var(--font-sans);
 }
 
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+}
+
 ::selection {
   background: #00d2d3;
-  color: #0a192f;
+  color: #060d1a;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+html::-webkit-scrollbar-track,
+body::-webkit-scrollbar-track {
+  background: #060d1a;
+}
+
+html::-webkit-scrollbar-thumb,
+body::-webkit-scrollbar-thumb {
+  background: rgb(0 210 211 / 0.4);
+}
+
+html::-webkit-scrollbar-thumb:hover,
+body::-webkit-scrollbar-thumb:hover {
+  background: #00d2d3;
+}
+
+.film-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  width: 100%;
+  height: 100%;
+  opacity: 0.03;
+  pointer-events: none;
+}
+
+.glass-panel {
+  @apply border border-white/[0.08] bg-[#0B1528]/60 shadow-[0_20px_50px_rgba(0,0,0,0.5)] backdrop-blur-2xl;
+}
+
+.glass-panel-active {
+  @apply border bg-[#0B1528]/60 shadow-[0_20px_50px_rgba(0,0,0,0.5),0_0_30px_rgba(0,210,211,0.12)] backdrop-blur-2xl border-[#00D2D3]/40;
+  border-color: rgb(0 210 211 / 0.4);
+}
+
+.text-gradient {
+  @apply bg-gradient-to-r from-white via-white to-[#00D2D3] bg-clip-text text-transparent;
+}
+
+.spotlight-card {
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+}
+
+.spotlight-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 300ms ease;
+  background: radial-gradient(
+    400px circle at var(--mouse-x) var(--mouse-y),
+    rgba(0, 210, 211, 0.12),
+    transparent 40%
+  );
+}
+
+.spotlight-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 300ms ease;
+  background: radial-gradient(
+    400px circle at var(--mouse-x) var(--mouse-y),
+    rgba(0, 210, 211, 0.7),
+    transparent 40%
+  );
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+}
+
+.spotlight-card:hover .spotlight-glow,
+.spotlight-card:hover::after {
+  opacity: 1;
 }
 
 html.lenis,
@@ -34,7 +142,7 @@ html.lenis body {
 }
 
 .hero-scroll-track {
-  height: 600vh;
+  height: 700vh;
 }
 
 html.reduce-motion .hero-scroll-track {
@@ -54,6 +162,22 @@ html.reduce-motion .hero-scroll-track {
   animation: scan-line 0.9s linear infinite;
 }
 
+@keyframes hud-dot {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.7);
+    opacity: 0.35;
+  }
+}
+
+.hud-dot {
+  animation: hud-dot 1.8s ease-in-out infinite;
+}
+
 @keyframes rise-in {
   from {
     opacity: 0;
@@ -71,7 +195,8 @@ html.reduce-motion .hero-scroll-track {
 
 @media (prefers-reduced-motion: reduce) {
   .scan-line,
-  .rise-in {
+  .rise-in,
+  .hud-dot {
     animation: none;
   }
 }

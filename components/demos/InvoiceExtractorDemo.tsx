@@ -80,10 +80,10 @@ export function InvoiceExtractorDemo() {
               key={sample.id}
               type="button"
               onClick={() => loadSample(sample.id)}
-              className={`rounded-full px-3 py-1.5 text-sm ${
+              className={`rounded-full border px-3 py-1.5 font-mono text-xs ${
                 activeSample === sample.id && source === sample.source
-                  ? "bg-accent text-navy"
-                  : "border border-white/10 text-muted hover:text-white"
+                  ? "border-[#00D2D3]/40 bg-[#00D2D3]/10 text-[#00D2D3]"
+                  : "border-white/10 text-white/50 hover:text-white"
               }`}
             >
               {sample.label}
@@ -102,7 +102,7 @@ export function InvoiceExtractorDemo() {
             setResult(null);
           }}
           spellCheck={false}
-          className="mt-2 h-72 w-full resize-y rounded-2xl border border-white/10 bg-surface p-4 font-mono text-xs leading-relaxed text-white outline-none focus:border-accent"
+          className="mt-2 h-72 w-full resize-y rounded-2xl border border-white/10 bg-[#060D1A] p-4 font-mono text-xs leading-relaxed text-white outline-none focus:border-[#00D2D3]"
         />
         <button
           type="button"
@@ -114,7 +114,7 @@ export function InvoiceExtractorDemo() {
         </button>
       </div>
 
-      <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-surface p-5">
+      <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#060D1A] p-5 font-mono">
         {phase === "scanning" ? (
           <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-accent/50 to-transparent scan-line" />
         ) : null}
@@ -139,12 +139,18 @@ export function InvoiceExtractorDemo() {
             <dl className="grid grid-cols-2 gap-3">
               {fields.map(([label, value], index) => (
                 <div key={label} className="rise-in" style={{ animationDelay: `${index * 40}ms` }}>
-                  <dt className="text-xs tracking-wide text-muted uppercase">{label}</dt>
-                  <dd className="mt-1 text-sm text-white">{value || "—"}</dd>
+                  <dt className="font-mono text-xs tracking-wide text-muted uppercase">{label}</dt>
+                  <dd className="mt-1 font-mono text-sm text-white">{value || "—"}</dd>
                 </div>
               ))}
             </dl>
-            <p className={`mt-4 text-sm ${result.linesMatchSubtotal ? "text-accent" : "text-muted"}`}>
+            <p
+              className={`mt-4 inline-flex rounded-full border px-3 py-1 font-mono text-xs ${
+                result.linesMatchSubtotal
+                  ? "border-[#00D2D3]/40 bg-[#00D2D3]/10 text-[#00D2D3]"
+                  : "border-white/15 text-white/50"
+              }`}
+            >
               {result.lines.length === 0
                 ? "No line items matched. Keep the quantity, HS code, description, and amount on one line."
                 : result.linesMatchSubtotal
@@ -155,7 +161,7 @@ export function InvoiceExtractorDemo() {
               <div className="mt-4 overflow-x-auto">
                 <table className="w-full min-w-[28rem] text-left text-sm">
                   <caption className="sr-only">Extracted line items</caption>
-                  <thead className="text-xs tracking-wide text-muted uppercase">
+                  <thead className="font-mono text-xs tracking-wide text-muted uppercase">
                     <tr>
                       <th className="py-2 pr-3 font-medium">Qty</th>
                       <th className="py-2 pr-3 font-medium">HS</th>
@@ -166,10 +172,10 @@ export function InvoiceExtractorDemo() {
                   <tbody>
                     {result.lines.map((line) => (
                       <tr key={`${line.hs}-${line.description}`} className="border-t border-white/10">
-                        <td className="py-2 pr-3">{line.qty}</td>
+                        <td className="py-2 pr-3 font-mono">{line.qty}</td>
                         <td className="py-2 pr-3 font-mono text-accent">{line.hs}</td>
                         <td className="py-2 pr-3">{line.description}</td>
-                        <td className="py-2 text-right">{line.amount}</td>
+                        <td className="py-2 text-right font-mono">{line.amount}</td>
                       </tr>
                     ))}
                   </tbody>

@@ -56,7 +56,7 @@ export function ContactCta() {
       </div>
       <div className="relative mx-auto grid max-w-6xl gap-10 px-6 py-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] lg:items-start">
         <div>
-          <h2 className="max-w-xl text-4xl font-semibold tracking-tight md:text-5xl">
+          <h2 className="text-gradient max-w-xl text-4xl font-bold md:text-5xl">
             Ready to eliminate manual work?
           </h2>
           <p className="mt-4 max-w-md text-lg leading-relaxed text-muted">
@@ -64,8 +64,8 @@ export function ContactCta() {
           </p>
         </div>
         {submitted ? (
-          <div role="status" className="rounded-3xl border border-accent/30 bg-navy/80 p-6 backdrop-blur-md md:p-8">
-            <p className="text-sm font-semibold tracking-wide text-accent uppercase">Request received</p>
+          <div role="status" className="glass-panel-active rounded-3xl p-6 md:p-8">
+            <p className="font-mono text-sm font-medium tracking-wide text-accent uppercase">Request received</p>
             <h3 className="mt-3 text-2xl font-semibold">Thank you, {submitted.name}.</h3>
             <p className="mt-3 leading-relaxed text-muted">
               We will use {submitted.email} to schedule a 30-minute consultation at {submitted.company}&apos;s office in Curaçao.
@@ -78,7 +78,7 @@ export function ContactCta() {
           <form
             onSubmit={onSubmit}
             noValidate
-            className="rounded-3xl border border-white/10 bg-navy/80 p-6 backdrop-blur-md md:p-8"
+            className="glass-panel rounded-3xl p-6 md:p-8"
           >
             <div className="grid gap-4">
               <Field label="Name" error={errors.name} id="consult-name">
