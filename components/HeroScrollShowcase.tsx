@@ -108,7 +108,7 @@ export function HeroScrollShowcase() {
 
   useGSAP(
     () => {
-      const nodes = [headlineRef.current, copyRef.current].filter((node): node is HTMLElement => node !== null);
+      const nodes = [headlineRef.current, copyRef.current].filter((node) => node !== null);
       if (!ready || nodes.length === 0) return;
 
       if (reduce || !copyReady.current) {
