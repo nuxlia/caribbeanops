@@ -1,0 +1,53 @@
+1:"$Sreact.fragment"
+2:"/caribbeanops/_next/static/chunks/3r75ntbrv79kv.js"
+3:"/caribbeanops/_next/static/chunks/3a55ugul1zxn7.js"
+4:I[47420,["$2","$3"],"SmoothScroll"]
+5:I[62319,["$2","$3"],"Navbar"]
+6:I[39756,["$2","$3"],"default"]
+7:I[37457,["$2","$3"],"default"]
+8:I[22016,["$2","$3"],""]
+9:I[5500,["$2","$3"],"Image"]
+a:I[9756,["$2","$3"],"HashLink"]
+18:"ViewportBoundary"
+19:I[97367,["$2","$3"],"$18"]
+1a:"MetadataBoundary"
+1b:I[97367,["$2","$3"],"$1a"]
+1c:"$Sreact.suspense"
+:HL["/caribbeanops/_next/static/chunks/02ocsqbz6dk39.css","style"]
+c:X
+f:X
+f:C
+10:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"mx-auto w-full max-w-3xl px-6 pt-32 pb-24","children":[["$","p",null,{"className":"text-sm font-semibold tracking-[0.18em] text-accent uppercase","children":"CaribbeanOPS"}],["$","h1",null,{"className":"mt-3 text-4xl font-semibold tracking-tight","children":"Privacy Policy"}],["$","p",null,{"className":"mt-4 text-sm text-muted","children":"Last updated 16 December 2026."}],["$","div",null,{"className":"mt-10 space-y-8 text-base leading-relaxed text-white/90","children":["$L11","$L12","$L13","$L14","$L15"]}]]}],null,"$L16"]}],"p":"$@17","v":null,"s":"$c"}}]]
+d:[["children",{"s":"privacy","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/caribbeanops/_next/static/chunks/02ocsqbz6dk39.css","precedence":"next"}],["$","script","script-0",{"src":"/caribbeanops/_next/static/chunks/3r75ntbrv79kv.js","async":true}],["$","script","script-1",{"src":"/caribbeanops/_next/static/chunks/3a55ugul1zxn7.js","async":true}]],["$","html",null,{"lang":"en","className":"-T-KAq_variable antialiased","children":["$","body",null,{"className":"bg-navy font-sans text-white","children":[["$","script",null,{"dangerouslySetInnerHTML":{"__html":"document.documentElement.classList.toggle('reduce-motion',window.matchMedia('(prefers-reduced-motion: reduce)').matches)"}}],["$","a",null,{"href":"#main","className":"sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[80] focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-navy","children":"Skip to content"}],["$","$L4",null,{"children":[["$","$L5",null,{}],["$","div",null,{"id":"main","children":["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}],["$","footer",null,{"className":"border-t border-white/10","children":["$","div",null,{"className":"mx-auto flex max-w-6xl flex-col gap-8 px-6 py-10 md:flex-row md:items-center md:justify-between","children":[["$","$L8",null,{"href":"/","aria-label":"CaribbeanOPS home","children":["$","$L9",null,{"src":"/caribbeanops/images/demos/demo-invoice-extractor.png","alt":"CaribbeanOPS","width":3456,"height":1152,"priority":false,"className":"h-11 w-auto"}]}],["$","p",null,{"className":"text-sm text-muted","children":"© 2026 CaribbeanOPS — Operational Performance Systems. Curaçao."}],["$","nav",null,{"aria-label":"Footer","className":"flex flex-wrap gap-x-5 gap-y-2 text-sm","children":[["$","$L8",null,{"href":"/privacy","className":"text-muted transition-colors hover:text-white","children":"Privacy Policy"}],["$","$L8",null,{"href":"/security","className":"text-muted transition-colors hover:text-white","children":"Security Standards"}],["$","$La",null,{"href":"/#contact","className":"text-muted transition-colors hover:text-white","children":"Contact"}]]}]]}]}]]}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"ProfessionalService\",\"name\":\"CaribbeanOPS\",\"description\":\"Operational Performance Systems\",\"url\":\"https://caribbeanops.com\",\"areaServed\":\"Curaçao\"}"}}]]}]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L19",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1b",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1c",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Privacy Policy | CaribbeanOPS"}],["$","meta","1",{"name":"description","content":"How the CaribbeanOPS website handles the consultation form and the in-browser demos."}],["$","meta","2",{"property":"og:title","content":"CaribbeanOPS | Operational Performance Systems"}],["$","meta","3",{"property":"og:description","content":"On-site operational systems for Curaçao: audits, automation, custom tools, and privacy-first AI."}],"$L1d","$L1e","$L1f","$L20","$L21","$L22","$L23","$L24","$L25","$L26","$L27","$L28","$L29","$L2a"]}]}],null]}],"$L2b"]}],"p":"$@2c","v":null,"s":"$c"}},"u":"$@2d","b":"6D59Hvj4xHymG3Kblo0re"}
+2e:I[97367,["$2","$3"],"OutletBoundary"]
+30:I[27201,["$2","$3"],"IconMark"]
+11:["$","section",null,{"children":[["$","h2",null,{"className":"text-xl font-semibold text-white","children":"Who we are"}],["$","p",null,{"className":"mt-3 text-muted","children":"CaribbeanOPS (Operational Performance Systems) is based in Curaçao. This page covers caribbeanops.com. Work for a client is covered by that project's agreement."}]]}]
+12:["$","section",null,{"children":[["$","h2",null,{"className":"text-xl font-semibold text-white","children":"Consultation form"}],["$","p",null,{"className":"mt-3 text-muted","children":"The form asks for your name, company, email, and message. In this version of the site, the request is confirmed in your browser. It is not sent to a server, an inbox, or an analytics tool."}]]}]
+13:["$","section",null,{"children":[["$","h2",null,{"className":"text-xl font-semibold text-white","children":"Live demos"}],["$","p",null,{"className":"mt-3 text-muted","children":"The invoice extractor, concierge, and knowledge vault run locally. Text you type is not uploaded. The vault uses fictional records. The privacy shield only changes what this page displays."}]]}]
+14:["$","section",null,{"children":[["$","h2",null,{"className":"text-xl font-semibold text-white","children":"Client projects"}],["$","p",null,{"className":"mt-3 text-muted","children":"On client work, names and ID numbers can be redacted before a model reads a document. Client files are not used to train a shared model. Where data is stored, and who can open it, is set in the project agreement."}]]}]
+15:["$","section",null,{"children":[["$","h2",null,{"className":"text-xl font-semibold text-white","children":"Contact"}],["$","p",null,{"className":"mt-3 text-muted","children":["Questions about this page can go through the consultation form on the homepage. See also the"," ",["$","$L8",null,{"href":"/security","className":"text-accent hover:text-white","children":"security standards"}],"."]}]]}]
+16:["$","$L2e",null,{"children":["$","$1c",null,{"name":"Next.MetadataOutlet","children":"$@2f"}]}]
+1d:["$","meta","4",{"property":"og:url","content":"https://caribbeanops.com/"}]
+1e:["$","meta","5",{"property":"og:site_name","content":"CaribbeanOPS"}]
+1f:["$","meta","6",{"property":"og:locale","content":"en"}]
+20:["$","meta","7",{"property":"og:image","content":"https://caribbeanops.com/caribbeanops/images/brand/caribbeanops-logo-navy-bg.jpg"}]
+21:["$","meta","8",{"property":"og:image:alt","content":"CaribbeanOPS logo on a navy background"}]
+22:["$","meta","9",{"property":"og:type","content":"website"}]
+23:["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}]
+24:["$","meta","11",{"name":"twitter:title","content":"CaribbeanOPS | Operational Performance Systems"}]
+25:["$","meta","12",{"name":"twitter:description","content":"On-site operational systems for Curaçao: audits, automation, custom tools, and privacy-first AI."}]
+26:["$","meta","13",{"name":"twitter:image","content":"https://caribbeanops.com/caribbeanops/images/brand/caribbeanops-logo-navy-bg.jpg"}]
+27:["$","meta","14",{"name":"twitter:image:alt","content":"CaribbeanOPS logo on a navy background"}]
+28:["$","link","15",{"rel":"icon","href":"/caribbeanops/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}]
+29:["$","link","16",{"rel":"icon","href":"/caribbeanops/icon.png?icon.1ff6ekp9qjzd2.png","sizes":"256x256","type":"image/png"}]
+2a:["$","$L30","17",{}]
+2b:["$","meta",null,{"name":"next-size-adjust","content":""}]
+c:300
+2f:null
+2d:true
+c:C
+e:"$undefined"
+b:"$undefined"
+2c:"$undefined"
+17:"$undefined"
